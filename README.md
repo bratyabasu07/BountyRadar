@@ -41,7 +41,7 @@
 ## 🚀 Usage
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/BountyRadar.git
+git clone https://github.com/bratyabasu07/BountyRadar.git
 cd BountyRadar
 # Open index.html directly in browser, or:
 python3 -m http.server 8080
