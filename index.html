@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BountyRadar — Self-Hosted Bug Bounty Program Finder</title>
+  <meta name="description" content="Find the best self-hosted bug bounty programs with rewards, swag, hall of fame recognition, and low competition. Curated database for smart bug hunters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="url(#logoGrad)" stroke-width="2.5"/>
+            <circle cx="16" cy="16" r="8" stroke="url(#logoGrad)" stroke-width="2" opacity="0.6"/>
+            <circle cx="16" cy="16" r="3" fill="url(#logoGrad)"/>
+            <line x1="16" y1="2" x2="16" y2="8" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="24" x2="16" y2="30" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+            <line x1="2" y1="16" x2="8" y2="16" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+            <line x1="24" y1="16" x2="30" y2="16" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#00ff88"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Bounty<span class="logo-accent">Radar</span></span>
+      </div>
+      <div class="header-badge">
+        <span class="pulse-dot"></span>
+        <span id="programCount">0</span> Programs Tracked
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">⚡ SELF-HOSTED PROGRAMS ONLY</div>
+      <h1>Find Your Next <span class="gradient-text">Bug Bounty</span> Target</h1>
+      <p class="hero-subtitle">Curated database of self-hosted bug bounty programs. Filter by <span class="hl-green">rewards</span>, <span class="hl-purple">swag</span>, <span class="hl-gold">hall of fame</span>, and <span class="hl-red">competition level</span>.</p>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section id="stats">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" data-target="0" id="statPaid">0</div>
+        <div class="stat-label">Paid Programs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎁</div>
+        <div class="stat-value" data-target="0" id="statSwag">0</div>
+        <div class="stat-label">Offer Swag</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value" data-target="0" id="statHoF">0</div>
+        <div class="stat-label">Hall of Fame</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value" data-target="0" id="statLow">0</div>
+        <div class="stat-label">Low Competition</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section id="filters">
+    <div class="filters-container">
+      <div class="search-box">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search programs, tags, scope..." autocomplete="off">
+      </div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>Reward Type</label>
+          <div class="toggle-group" id="rewardFilter">
+            <button class="toggle-btn active" data-value="all">All</button>
+            <button class="toggle-btn" data-value="paid">💰 Pays Money</button>
+            <button class="toggle-btn" data-value="swag">🎁 Swag</button>
+            <button class="toggle-btn" data-value="hof">🏆 Hall of Fame</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Competition</label>
+          <div class="toggle-group" id="compFilter">
+            <button class="toggle-btn active" data-value="all">All</button>
+            <button class="toggle-btn comp-low" data-value="low">🟢 Low</button>
+            <button class="toggle-btn comp-med" data-value="medium">🟡 Medium</button>
+            <button class="toggle-btn comp-high" data-value="high">🔴 High</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Scope Type</label>
+          <div class="toggle-group" id="scopeFilter">
+            <button class="toggle-btn active" data-value="all">All</button>
+            <button class="toggle-btn" data-value="web-app">🌐 Web App</button>
+            <button class="toggle-btn" data-value="api">📡 API</button>
+            <button class="toggle-btn" data-value="mobile">📱 Mobile</button>
+            <button class="toggle-btn" data-value="wildcard">🔥 Wildcard</button>
+            <button class="toggle-btn" data-value="desktop">💻 Desktop</button>
+          </div>
+        </div>
+      </div>
+      <div class="filter-row filter-row-2">
+        <div class="filter-group">
+          <label>Category</label>
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort By</label>
+          <select id="sortFilter">
+            <option value="competition-asc">Competition: Low → High</option>
+            <option value="bounty-desc">Bounty: High → Low</option>
+            <option value="bounty-asc">Bounty: Low → High</option>
+            <option value="name-asc">Name: A → Z</option>
+            <option value="name-desc">Name: Z → A</option>
+          </select>
+        </div>
+      </div>
+      <div class="active-filters-bar">
+        <span id="resultCount">0 programs found</span>
+        <button id="clearFilters" class="clear-btn" style="display:none">✕ Clear Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Grid -->
+  <section id="programs">
+    <div class="programs-grid" id="programsGrid">
+      <!-- JS renders cards here -->
+    </div>
+    <div class="no-results" id="noResults" style="display:none">
+      <div class="no-results-icon">🔍</div>
+      <h3>No programs match your filters</h3>
+      <p>Try adjusting your search or filter criteria</p>
+    </div>
+  </section>
+
+  <!-- Google Dork Tool Modal -->
+  <div class="dork-overlay" id="dorkOverlay"></div>
+  <div class="dork-modal" id="dorkModal">
+    <div class="dork-modal-header">
+      <div class="dork-modal-title">
+        <span class="dork-icon">🔍</span>
+        <h2>Google Dork <span class="gradient-text">Recon Tool</span></h2>
+      </div>
+      <button class="dork-close" id="dorkClose">✕</button>
+    </div>
+    <div class="dork-modal-body">
+      <div class="dork-target">
+        <label>Target Program</label>
+        <div class="dork-target-name" id="dorkTargetName">—</div>
+      </div>
+      <div class="dork-domains">
+        <label>Target Domains</label>
+        <div class="dork-domain-list" id="dorkDomainList"></div>
+      </div>
+      <div class="dork-grid" id="dorkGrid">
+        <!-- JS renders dork buttons here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Discover Programs Section -->
+  <section id="discover">
+    <div class="discover-container">
+      <div class="discover-header">
+        <div class="discover-title">
+          <span class="discover-icon">🔥</span>
+          <h2>Discover <span class="gradient-text">New Programs</span></h2>
+        </div>
+        <p class="discover-subtitle">Google dorks to find hidden self-hosted bug bounty programs across the internet. Click any dork to search Google live.</p>
+      </div>
+      <div class="discover-tabs">
+        <button class="discover-tab active" data-tab="rewards">💰 Reward Programs</button>
+        <button class="discover-tab" data-tab="disclosure">📋 Disclosure Pages</button>
+        <button class="discover-tab" data-tab="swag">🎁 Swag & HoF</button>
+        <button class="discover-tab" data-tab="regional">🌍 Regional</button>
+        <button class="discover-tab" data-tab="advanced">⚡ Advanced</button>
+      </div>
+      <div class="discover-grid" id="discoverGrid">
+        <!-- JS renders dork cards here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">Bounty<span class="logo-accent">Radar</span></span>
+        <p>Built for smart bug hunters who prefer self-hosted targets.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Data Sources</h4>
+        <a href="https://bugbountyhunt.com" target="_blank" rel="noopener">Bug Bounty Hunt</a>
+        <a href="https://disclose.io" target="_blank" rel="noopener">Disclose.io</a>
+        <a href="https://github.com/projectdiscovery/public-bugbounty-programs" target="_blank" rel="noopener">ProjectDiscovery</a>
+        <a href="https://github.com/Lissy93/bug-bounties" target="_blank" rel="noopener">Lissy93/bug-bounties</a>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <a href="https://portswigger.net/web-security" target="_blank" rel="noopener">Web Security Academy</a>
+        <a href="https://hackerone.com/hacktivity" target="_blank" rel="noopener">HackerOne Hacktivity</a>
+        <a href="https://www.bugcrowd.com/blog/" target="_blank" rel="noopener">Bugcrowd Blog</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Made with 🔥 by Elliot Jr • Not affiliated with any listed program</p>
+    </div>
+  </footer>
+
+  <script src="programs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
